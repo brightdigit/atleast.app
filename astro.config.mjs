@@ -32,7 +32,14 @@ export default defineConfig({
   // inline elements (e.g. the many `<em>AtLeast</em>` runs inside prose).
   // `true` keeps the Astro 6 whitespace-safe minification behaviour.
   compressHTML: true,
-  integrations: [icon(), sitemap(), copyAppleTouchIcons()],
+  integrations: [
+    icon(),
+    sitemap({
+      // Keep campaign-only landing pages out of the sitemap (brightdigit/atleast.app#205).
+      filter: (page) => new URL(page).pathname.replace(/\/+$/, '') !== '/yoga',
+    }),
+    copyAppleTouchIcons(),
+  ],
   vite: {
     plugins: [tailwindcss()],
   },
