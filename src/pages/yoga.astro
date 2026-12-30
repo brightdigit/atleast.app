@@ -1,0 +1,145 @@
+---
+import Layout from '../layouts/Layout.astro';
+import AppStoreBadge from '../components/AppStoreBadge.astro';
+import { Icon } from 'astro-icon/components';
+import { PRICING } from '../config';
+
+// Campaign-specific URLs live on this page only — APP_STORE_URL and PRIMARY_CTA
+// in src/config.ts remain untouched so the rest of the site keeps its default
+// attribution (brightdigit/atleast.app#205).
+const OFFER_CODE = 'YOGA';
+const REDEEM_URL = `https://apps.apple.com/redeem?ctx=offercodes&id=6759622997&code=${OFFER_CODE}`;
+const CAMPAIGN_APP_STORE_URL =
+  'https://apps.apple.com/app/apple-store/id6759622997?pt=2108001&ct=yogascussion&mt=8';
+
+const proHighlights = [
+  {
+    title: 'Saved timers',
+    detail: 'Keep your favorite durations, tap intervals, and haptic strengths ready for any hold or flow.',
+  },
+  {
+    title: 'History and streaks',
+    detail: 'See every finished session, your streaks, and total quiet minutes over time.',
+  },
+  {
+    title: 'Every session type',
+    detail: 'Unlock Mind & Body, Flexibility, Cooldown, Core Training, and Traditional Strength in Apple Health alongside Mindful Minutes and Yoga.',
+  },
+];
+---
+
+<Layout
+  title="AtLeast × YogaScussion — 6 Months of AtLeast Pro Free"
+  description="Welcome, YogaScussion listeners. Redeem code YOGA for 6 months of AtLeast Pro free — gentle haptic taps during your practice, and silence when you've reached your minimum."
+  noindex={true}
+>
+  <section class="px-6 py-12 md:py-24">
+    <div class="mx-auto max-w-xl text-center">
+      <picture class="mx-auto mb-5 block w-16">
+        <source srcset="/press/icons/watchos/icon-512.webp" type="image/webp" />
+        <img
+          src="/press/icons/watchos/icon-512.png"
+          alt="AtLeast app icon"
+          width="64"
+          height="64"
+          class="mx-auto h-16 w-16 rounded-full"
+          loading="eager"
+        />
+      </picture>
+
+      <p class="mb-3 text-xs font-medium uppercase tracking-widest text-brand-accent">
+        YogaScussion Listener Offer
+      </p>
+
+      <h1 class="text-4xl font-bold tracking-tight md:text-5xl">
+        Welcome, YogaScussion listeners.
+      </h1>
+
+      <p class="mx-auto mt-5 max-w-lg text-lg leading-relaxed text-brand-muted">
+        Enjoy <strong class="font-semibold text-brand-text">6 months of <em>AtLeast</em> Pro free</strong> with
+        code <code class="rounded-md border border-brand-border bg-brand-surface px-2 py-0.5 font-mono text-base font-semibold text-brand-text">{OFFER_CODE}</code>.
+        Gentle wrist taps mark time during your holds and stretches — silence means you've reached your minimum, with no alarm to interrupt your practice.
+      </p>
+
+      <!-- Primary + Secondary CTAs -->
+      <div class="mt-8 flex flex-col items-center gap-5">
+        <a
+          href={REDEEM_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-testflight-link
+          data-tf-location="yoga-redeem"
+          class="inline-flex min-h-12 w-full max-w-xs items-center justify-center gap-2 rounded-xl bg-brand-accent px-7 py-3.5 text-base font-semibold text-brand-bg transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-accent"
+        >
+          <Icon name="ph:gift" class="h-5 w-5" aria-hidden="true" />
+          Redeem {OFFER_CODE}
+        </a>
+
+        <div class="flex flex-col items-center gap-2">
+          <span class="text-sm text-brand-muted">
+            Or get <em>AtLeast</em> on the App Store first
+          </span>
+          <AppStoreBadge
+            href={CAMPAIGN_APP_STORE_URL}
+            location="yoga-appstore"
+            size="lg"
+          />
+        </div>
+      </div>
+
+      <!-- Redemption device guidance: tailored for iPhone vs desktop -->
+      <div class="mt-7 hidden rounded-2xl border border-brand-border bg-brand-surface px-5 py-4 text-sm leading-relaxed text-brand-muted md:block">
+        <p class="flex items-center justify-center gap-2 font-medium text-brand-text">
+          <Icon name="ph:device-mobile" class="h-4 w-4 text-brand-accent" aria-hidden="true" />
+          Redeem on your iPhone
+        </p>
+        <p class="mt-1">
+          App Store offer codes are redeemed on iPhone. Open
+          <strong class="font-medium text-brand-text">atleast.app/yoga</strong>
+          on your iPhone to redeem code <code class="font-mono text-brand-text">{OFFER_CODE}</code> in one tap.
+        </p>
+      </div>
+
+      <p class="mt-6 text-sm leading-relaxed text-brand-muted md:hidden">
+        Offer codes are redeemed on iPhone — tap <strong class="font-medium text-brand-text">Redeem {OFFER_CODE}</strong> above to open the App Store with the code filled in.
+      </p>
+
+      <p class="mt-3 text-xs leading-relaxed text-brand-muted">
+        6 months free on <em>AtLeast</em> Pro Monthly for new subscribers. Renews at {PRICING.pro.monthly} after 6 months unless cancelled in your Apple Account settings.
+      </p>
+
+      <!-- What Pro adds -->
+      <div class="mt-12 rounded-2xl border border-brand-border bg-brand-surface p-6 text-left sm:p-8">
+        <h2 class="text-xl font-semibold text-brand-text">
+          What <em>AtLeast</em> Pro adds
+        </h2>
+        <p class="mt-2 text-sm leading-relaxed text-brand-muted">
+          The haptic timer, Mindful Minutes and Yoga in Apple Health, and running sessions on Apple Watch or iPhone are free. Pro adds:
+        </p>
+        <ul class="mt-5 space-y-4 text-sm leading-relaxed text-brand-muted">
+          {proHighlights.map((item) => (
+            <li class="flex gap-3">
+              <Icon name="ph:check" class="mt-0.5 h-5 w-5 shrink-0 text-brand-accent" aria-hidden="true" />
+              <span>
+                <strong class="font-medium text-brand-text">{item.title}</strong> — {item.detail}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Privacy positioning per AGENTS.md -->
+      <p class="mt-10 text-sm leading-relaxed text-brand-muted">
+        Built privacy-first: no <em>AtLeast</em> account, session and haptic logic run on-device, and your timers and history sync through your own private iCloud account. In-app cookieless Plausible analytics and Sentry crash reports share a single opt-out toggle in Settings, website analytics are cookieless too, purchases are processed anonymously through RevenueCat, and nothing is ever used for advertising or cross-app tracking.
+        <a href="/privacy/" class="text-brand-accent hover:underline">Read our Privacy Policy</a>.
+      </p>
+
+      <p class="mt-6 text-sm text-brand-muted">
+        Curious how it fits your practice?
+        <a href="/use-cases/#yoga" class="text-brand-accent hover:underline">Yoga &amp; stretching with <em>AtLeast</em></a>
+        ·
+        <a href="/" class="text-brand-accent hover:underline">Explore <em>AtLeast</em></a>
+      </p>
+    </div>
+  </section>
+</Layout>
