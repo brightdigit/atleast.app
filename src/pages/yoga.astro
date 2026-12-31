@@ -35,17 +35,31 @@ const proHighlights = [
 >
   <section class="px-6 py-12 md:py-24">
     <div class="mx-auto max-w-xl text-center">
-      <picture class="mx-auto mb-5 block w-16">
-        <source srcset="/press/icons/watchos/icon-512.webp" type="image/webp" />
-        <img
-          src="/press/icons/watchos/icon-512.png"
-          alt="AtLeast app icon"
-          width="64"
-          height="64"
-          class="mx-auto h-16 w-16 rounded-full"
-          loading="eager"
-        />
-      </picture>
+      <div class="mb-6 flex items-center justify-center gap-4">
+        <picture class="block">
+          <source srcset="/press/icons/watchos/icon-512.webp" type="image/webp" />
+          <img
+            src="/press/icons/watchos/icon-512.png"
+            alt="AtLeast app icon"
+            width="64"
+            height="64"
+            class="h-16 w-16 rounded-full"
+            loading="eager"
+          />
+        </picture>
+        <span class="text-xl font-light text-brand-muted" aria-hidden="true">&times;</span>
+        <picture class="block">
+          <source srcset="/partners/yogascussion.webp" type="image/webp" />
+          <img
+            src="/partners/yogascussion.png"
+            alt="YogaScussion podcast artwork"
+            width="64"
+            height="64"
+            class="h-16 w-16 rounded-2xl border border-brand-border object-cover"
+            loading="eager"
+          />
+        </picture>
+      </div>
 
       <p class="mb-3 text-xs font-medium uppercase tracking-widest text-brand-accent">
         YogaScussion Listener Offer
